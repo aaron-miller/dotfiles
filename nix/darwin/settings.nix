@@ -6,8 +6,6 @@
   security.pam.services.sudo_local.touchIdAuth = true;
 
   power.sleep = {
-    computer = 1;
-    display = 10;
     harddisk = 10;
     allowSleepByPowerButton = true;
   };
