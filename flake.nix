@@ -2,7 +2,7 @@
   description = "Aaron's machines: macOS (nix-darwin) and Linux (home-manager).";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
       url = "github:nix-community/home-manager";
