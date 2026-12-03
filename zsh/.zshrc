@@ -6,6 +6,9 @@ export BROWSER=firefox
 
 export PATH="$HOME/.scripts:$PATH"
 
+# devbox global packages (mirrors devbox/.local/share/devbox/global/default/devbox.json)
+eval "$(devbox global shellenv)"
+
 # machine-local settings, not committed (e.g. WT_BRANCH_PREFIX)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
