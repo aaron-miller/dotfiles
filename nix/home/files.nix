@@ -68,6 +68,7 @@ in {
       "curl"
       "devbox"
       "devenv"
+      "ghostty"
       "git"
       "nvim"
       "opencode"
