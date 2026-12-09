@@ -75,6 +75,7 @@ in {
       "pi"
       "pre-commit"
       "prettier"
+      "rex"
       "shell"
       "starship"
       "tmux"

@@ -10,6 +10,7 @@ Plug 'tpope/vim-surround'   " bindings for changing chars that surround '',(),et
 Plug 'tpope/vim-eunuch'     " :Delete, :Move, :Rename, :Chmod files in vim (and more!)
 
 Plug 'ackyshake/VimCompletesMe'
+Plug 'pankrashin/vim-rex-navigator' " ctrl-hjkl across vim splits and Rex panes
 
 " Colorschemes
 Plug 'aonemd/kuroi.vim'
@@ -120,12 +121,6 @@ nnoremap <Leader>o :.Gbrowse<CR>
 " Move up/down editor lines
 nnoremap j gj
 nnoremap k gk
-
-"split navigations
-nnoremap <C-J> <C-W><C-J>
-nnoremap <C-K> <C-W><C-K>
-nnoremap <C-L> <C-W><C-L>
-nnoremap <C-H> <C-W><C-H>
 
 " session management - TODO: Use vim's session management instead
 nnoremap <leader>so :OpenSession<Space>
