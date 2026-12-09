@@ -30,7 +30,7 @@ wezterm.font("Hack Nerd Font Mono", { weight = "Regular", stretch = "Normal", st
 config.font_size = 20
 
 -- Colorscheme
-config.color_scheme = "Catppuccin Mocha"
+config.color_scheme = "Tokyo Night Moon"
 
 -- set background opacity
 config.window_background_opacity = 0.85

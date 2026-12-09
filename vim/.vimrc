@@ -13,7 +13,7 @@ Plug 'ackyshake/VimCompletesMe'
 Plug 'pankrashin/vim-rex-navigator' " ctrl-hjkl across vim splits and Rex panes
 
 " Colorschemes
-Plug 'aonemd/kuroi.vim'
+Plug 'ghifarit53/tokyonight-vim'
 
 " Language support
 Plug 'sheerun/vim-polyglot'
@@ -32,7 +32,9 @@ syntax on
 
 " Set colorscheme
 " set background=dark
-colorscheme kuroi
+set termguicolors
+let g:tokyonight_style = 'storm'
+colorscheme tokyonight
 
 " Transparent background
 autocmd vimenter * hi Normal guibg=NONE ctermbg=NONE
