@@ -3,7 +3,6 @@ vim/.vim/plugged
 vim/undo
 .netrwhist
 **/.DS_Store
-nvim/.config/nvim/lazy-lock.json
 pi/.pi/agent/sessions/**
 pi/.pi/agent/auth.json
 pi/.pi/agent/bin/**
