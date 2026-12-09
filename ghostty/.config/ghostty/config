@@ -45,5 +45,6 @@
 
 background-opacity = .8
 background-blur = true
+mouse-scroll-multiplier = discrete:1
 
 theme = Catppuccin Mocha
