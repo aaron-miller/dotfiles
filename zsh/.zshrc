@@ -63,6 +63,8 @@ source <(fzf --zsh)
 
 eval "$(devenv hook zsh -- --quiet)"
 
+eval "$(direnv hook zsh)"
+
 # must be sourced last so it can wrap the widgets bound above
 for profile in /etc/profiles/per-user/$USER ~/.nix-profile; do
   if [[ -r $profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then

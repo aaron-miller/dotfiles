@@ -9,6 +9,13 @@
     experimental-features = nix-command flakes
   '';
 
+  # zsh hook lives in zsh/.zshrc, since that file is linked rather than generated
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = false;
+    nix-direnv.enable = true;
+  };
+
   dotfiles.homePackages = with pkgs; [
     # Editors
     vim
