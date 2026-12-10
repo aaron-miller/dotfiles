@@ -1,11 +1,3 @@
-" Start vim-plug plugin declaration
-call plug#begin()
-
-" Colorschemes
-Plug 'ghifarit53/tokyonight-vim'
-
-call plug#end()
-
 " Don't try to be vi compatible
 set nocompatible
 
@@ -19,7 +11,8 @@ syntax on
 set termguicolors
 let g:tokyonight_style = 'storm'
 let g:tokyonight_transparent_background = 1
-colorscheme tokyonight
+" Packages in pack/*/start load after vimrc, so set the scheme once they're in
+autocmd VimEnter * ++nested colorscheme tokyonight
 
 let mapleader = " "
 

@@ -4,7 +4,8 @@
   "lsp": true,
   "plugin": [],
   "agents": {
-    "build": { "color": "#B4433C" }
+    "build": { "color": "#B4433C" },
+    "plan": { "color": "#82aaff" }
   },
   "provider": {},
   "mcp": {

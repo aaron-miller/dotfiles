@@ -7,6 +7,7 @@
     ./files.nix
     ./neovim.nix
     ./packages.nix
+    ./vim.nix
   ];
 
   home = {

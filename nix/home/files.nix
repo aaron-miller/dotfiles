@@ -15,7 +15,6 @@ let
     "opencode/.config/opencode"
     "pi/.pi/agent"
     "tmux/.config/tmux-bootstrap"
-    "vim/.vim/plugged"
     "wrk/.config/workspace/spaces"
   ];
 
