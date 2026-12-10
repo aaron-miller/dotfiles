@@ -124,10 +124,25 @@ nnoremap j gj
 nnoremap k gk
 
 "split navigations
-nnoremap <C-J> <C-W><C-J>
-nnoremap <C-K> <C-W><C-K>
-nnoremap <C-L> <C-W><C-L>
-nnoremap <C-H> <C-W><C-H>
+" Inside Rex without tmux, the edge of a window hands focus to the Rex pane.
+if !empty($REX_BLOCK) && empty($TMUX)
+  function! s:RexNavigate(wincmd, direction) abort
+    let l:win = win_getid()
+    execute 'wincmd ' . a:wincmd
+    if win_getid() == l:win
+      call job_start(['rex', 'focus', a:direction])
+    endif
+  endfunction
+  nnoremap <silent> <C-H> :<C-U>call <SID>RexNavigate('h', 'left')<CR>
+  nnoremap <silent> <C-J> :<C-U>call <SID>RexNavigate('j', 'down')<CR>
+  nnoremap <silent> <C-K> :<C-U>call <SID>RexNavigate('k', 'up')<CR>
+  nnoremap <silent> <C-L> :<C-U>call <SID>RexNavigate('l', 'right')<CR>
+else
+  nnoremap <C-J> <C-W><C-J>
+  nnoremap <C-K> <C-W><C-K>
+  nnoremap <C-L> <C-W><C-L>
+  nnoremap <C-H> <C-W><C-H>
+endif
 
 " session management - TODO: Use vim's session management instead
 nnoremap <leader>so :OpenSession<Space>
