@@ -31,6 +31,9 @@
     git
     git-lfs
     gh
+    gh-dash
+    bandwhich
+    gping
     curl
     wget
     awscli2
@@ -42,6 +45,7 @@
     jq
     tree
     htop
+    btop
     rclone
     yt-dlp
     ffmpeg
@@ -76,5 +80,9 @@
     newsboat
     rmpc
     k9s
+    yazi
+    glow
+    lazysql
+    lazyjournal
   ];
 }
