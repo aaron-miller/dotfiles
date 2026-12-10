@@ -61,8 +61,6 @@ eval "$(starship init zsh)"
 
 source <(fzf --zsh)
 
-eval "$(devenv hook zsh -- --quiet)"
-
 eval "$(direnv hook zsh)"
 
 # must be sourced last so it can wrap the widgets bound above

@@ -36,4 +36,3 @@ alias ai='ask-llm'
 
 eval "$(starship init bash)"
 eval "$(fzf --bash)"
-eval "$(devenv hook bash -- --quiet)"
