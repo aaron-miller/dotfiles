@@ -34,6 +34,7 @@
       "font-inconsolata-go-nerd-font"
       "google-chrome"
       "obsidian"
+      "openwhispr"
       "rex-app"
       "sanesidebuttons"
       "smcfancontrol"
