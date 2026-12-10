@@ -39,6 +39,8 @@ local function popup(command)
     local pwd = rex.block.call("com.superlogical.terminal", "pwd", { block_id = ctx.block_id })
     rex.session.new_layer{
       session_id = ctx.session_id,
+      bounds = { 0.075, 0.075, 0.85, 0.85 },
+      focus = true,
       layout = rex.layout.block{
         flavor = terminal,
         options = { command = command, cwd = pwd and pwd.pwd },
