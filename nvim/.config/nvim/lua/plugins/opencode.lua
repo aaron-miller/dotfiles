@@ -1,9 +1,14 @@
 return {
   "nickjvandyke/opencode.nvim",
-  version = "*",
   config = function()
     ---@type opencode.Opts
-    vim.g.opencode_opts = {}
+    vim.g.opencode_opts = {
+      server = {
+        start = function()
+          vim.fn.system({ "opencode", "service", "start" })
+        end,
+      },
+    }
 
     vim.o.autoread = true
 
