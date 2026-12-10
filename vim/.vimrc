@@ -1,22 +1,8 @@
 " Start vim-plug plugin declaration
 call plug#begin()
 
-" General Plugins
-Plug 'tpope/vim-fugitive'   " Git from inside vim
-Plug 'tpope/vim-rhubarb'    " Adds GitHub support to all of fugitive's functions
-Plug 'tpope/vim-commentary' " bindings for controlling comments
-Plug 'tpope/vim-repeat'     " make . repeat everything
-Plug 'tpope/vim-surround'   " bindings for changing chars that surround '',(),etc.
-Plug 'tpope/vim-eunuch'     " :Delete, :Move, :Rename, :Chmod files in vim (and more!)
-
-Plug 'ackyshake/VimCompletesMe'
-
 " Colorschemes
 Plug 'ghifarit53/tokyonight-vim'
-
-" Language support
-Plug 'sheerun/vim-polyglot'
-Plug 'fatih/vim-go'
 
 call plug#end()
 
@@ -29,16 +15,13 @@ set lazyredraw
 " Turn on syntax highlighting
 syntax on
 
-" Set colorscheme
-" set background=dark
+" colorscheme
 set termguicolors
 let g:tokyonight_style = 'storm'
+let g:tokyonight_transparent_background = 1
 colorscheme tokyonight
 
-" Transparent background
-autocmd vimenter * hi Normal guibg=NONE ctermbg=NONE
-
-let mapleader = ","
+let mapleader = " "
 
 " Make the cursor blink less for the love of God
 set guicursor=n:blinkwait700-blinkon700-blinkoff350
