@@ -6,9 +6,6 @@ export BROWSER=firefox
 
 export PATH="$HOME/.scripts:$PATH"
 
-# devbox global packages (mirrors devbox/.local/share/devbox/global/default/devbox.json)
-eval "$(devbox global shellenv)"
-
 # machine-local settings, not committed (e.g. WT_BRANCH_PREFIX)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
@@ -26,11 +23,17 @@ done
 
 # completion
 fpath=(~/.zfunc $fpath)
-autoload -U compinit; compinit
+autoload -Uz compinit
+# full scan once a day, otherwise reuse the dump (-C skips the security check)
+if [[ ! -f ~/.zcompdump || -n $(find ~/.zcompdump -mmin +1440 2>/dev/null) ]]; then
+  compinit
+else
+  compinit -C
+fi
 zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.zsh/cache
 zstyle ':completion:*' file-sort modification
-zstyle ':completion:*' completer _extensions _complete _approximate
+zstyle ':completion:*' completer _extensions _complete
 
 # aliases
 source ~/.aliases
@@ -56,12 +59,14 @@ bindkey '^x^e' edit-command-line
 
 eval "$(starship init zsh)"
 
+source <(fzf --zsh)
+
+eval "$(devenv hook zsh -- --quiet)"
+
+# must be sourced last so it can wrap the widgets bound above
 for profile in /etc/profiles/per-user/$USER ~/.nix-profile; do
   if [[ -r $profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
     source $profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
     break
   fi
 done
-source <(fzf --zsh)
-
-eval "$(devenv hook zsh -- --quiet)"
