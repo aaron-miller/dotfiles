@@ -66,7 +66,6 @@ in {
     dotfiles.packages = [
       "aerc"
       "curl"
-      "devbox"
       "devenv"
       "ghostty"
       "git"
