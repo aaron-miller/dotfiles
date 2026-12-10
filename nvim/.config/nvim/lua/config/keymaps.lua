@@ -47,3 +47,27 @@ vim.keymap.set("n", "<leader>gA", ":Git commit -a<CR>", { desc = "[G]it commit -
 vim.keymap.set("n", "<leader>gc", ":Git commit<CR>", { desc = "[G]it [c]ommit" })
 vim.keymap.set("n", "<leader>gh", ":Git push<CR>", { desc = "[G]it pus[h]" })
 vim.keymap.set("n", "<leader>gu", ":Git pull<CR>", { desc = "[G]it p[u]ll" })
+
+-- ctrl+hjkl between splits, then Rex panes at the edge. Only inside Rex
+-- without tmux; vim-tmux-navigator (tmux-navigator.lua) covers tmux.
+if vim.env.REX_BLOCK ~= nil and vim.env.TMUX == nil then
+  local function rex_navigate(wincmd, direction)
+    return function()
+      local win = vim.api.nvim_get_current_win()
+      vim.cmd.wincmd(wincmd)
+      if vim.api.nvim_get_current_win() == win then
+        vim.system({ "rex", "focus", direction }, { text = true }, function(out)
+          if out.code ~= 0 then
+            vim.schedule(function()
+              vim.notify("rex focus " .. direction .. " failed: " .. (out.stderr or ""), vim.log.levels.WARN)
+            end)
+          end
+        end)
+      end
+    end
+  end
+  vim.keymap.set("n", "<C-h>", rex_navigate("h", "left"), { desc = "Go to left window or Rex pane" })
+  vim.keymap.set("n", "<C-j>", rex_navigate("j", "down"), { desc = "Go to down window or Rex pane" })
+  vim.keymap.set("n", "<C-k>", rex_navigate("k", "up"), { desc = "Go to up window or Rex pane" })
+  vim.keymap.set("n", "<C-l>", rex_navigate("l", "right"), { desc = "Go to right window or Rex pane" })
+end

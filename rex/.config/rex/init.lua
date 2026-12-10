@@ -1,15 +1,35 @@
 -- Rex keys follow tmux/.tmux.conf. The prefix is ctrl+a, as in tmux.
 
--- Pane navigation shared with Neovim and Vim (vim-rex-navigator). The plugin
--- installs under lazy.nvim or vim-plug, so both locations are searched.
-do
-  local home = os.getenv("HOME")
-  package.path = home .. "/.local/share/nvim/lazy/vim-rex-navigator/rex/?.lua;"
-    .. home .. "/.vim/plugged/vim-rex-navigator/rex/?.lua;"
-    .. package.path
-  local ok, navigator = pcall(require, "vim-rex-navigator")
-  if ok then navigator.setup() end
+-- ctrl+hjkl moves between Rex panes. When the focused pane runs Neovim or Vim,
+-- the key goes to the editor instead, which moves between its own splits and
+-- calls `rex focus` at the edge (see nvim/.config/nvim/lua/config/keymaps.lua).
+local terminal_block = "com.superlogical.terminal"
+
+-- Matches the editor names tmux's vim-tmux-navigator matches.
+local function is_vim_name(name)
+  name = (name or ""):match("[^/]*$"):gsub("^g", ""):gsub("diff$", "")
+  return name == "view" or name:match("^n?vim?x?$") ~= nil
 end
+
+local function is_vim(block_id)
+  local p = rex.block.call(terminal_block, "process", { block_id = block_id })
+  local fg = p and p.foreground
+  if not fg then return false end
+  return is_vim_name(fg.argv0) or is_vim_name(fg.name)
+end
+
+local function navigate(direction)
+  return function(ctx)
+    if is_vim(ctx.block_id) then return false end
+    rex.session.focus_direction{ session_id = ctx.session_id, direction = direction }
+    return true
+  end
+end
+
+rex.bind("ctrl+h", navigate("left"))
+rex.bind("ctrl+j", navigate("down"))
+rex.bind("ctrl+k", navigate("up"))
+rex.bind("ctrl+l", navigate("right"))
 
 local terminal = "com.superlogical.terminal.shell"
 
