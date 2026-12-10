@@ -2,7 +2,6 @@
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": false,
   "lsp": true,
-  "plugin": [],
   "agents": {
     "build": { "color": "#B4433C" },
     "plan": { "color": "#82aaff" }
